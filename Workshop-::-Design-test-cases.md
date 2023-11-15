@@ -1,10 +1,28 @@
 * Test Scenario 1: Verify that the login page is served over HTTPS to ensure data encryption during transmission.
 
-* Test Scenario 2: Test the login page for SQL Injection vulnerabilities by inputting SQL syntax into the username and password fields.
+* **Test Scenario 2: Test the login page for SQL Injection vulnerabilities by inputting SQL syntax into the username and password fields.**
 
+    - Test Case 1:
+      - Input: `' OR '1'='1` in the username field, password field left blank.
+      - Expected Result: The application should not log you in. It should handle the input correctly and not treat it as part of the command or query.
 
+    - Test Case 2:
+      - Input: `admin' --` in the username field, password field left blank.
+      - Expected Result: The application should not log you in. The input should be treated as a string and not part of the command or query.
 
-* Test Scenario 3: Test the login page for Cross-Site Scripting (XSS) vulnerabilities by inputting JavaScript code into the username and password fields.
+    - Test Case 3:
+      - Input: `'; DROP TABLE users; --` in the username field, password field left blank.
+      - Expected Result: The application should not execute the DROP TABLE command. It should handle the input correctly and treat it as a string.
+
+    - Test Case 4:
+      - Input: `"><script>alert('Injected')</script>` in the username field, password field left blank.
+      - Expected Result: The application should not execute the script. It should handle the input correctly and treat it as a string.
+
+    - Test Case 5:
+      - Input: `admin' OR '1'='1` in the username field, password field left blank.
+      - Expected Result: The application should not log you in. It should handle the input correctly and not treat it as part of the command or query.
+
+* **Test Scenario 3: Test the login page for Cross-Site Scripting (XSS) vulnerabilities by inputting JavaScript code into the username and password fields.**
 
     - Test Case 1:
       - Input: `<script>alert('XSS')</script>` in the username field, password field left blank.
