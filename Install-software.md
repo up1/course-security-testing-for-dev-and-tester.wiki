@@ -10,3 +10,5 @@ Create container
 ```
 docker container run -d --name sonarqube -e SONAR_ES_BOOTSTRAP_CHECKS_DISABLE=true -p 9000:9000 sonarqube:9.9.3-community
 ```
+
+And scan code with [Sonar Scanner](https://docs.sonarsource.com/sonarqube/9.9/analyzing-source-code/scanners/sonarscanner/)
